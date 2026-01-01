@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch --all --prune)",
+      "Bash(.specify/scripts/powershell/create-new-feature.ps1 -Json \"Write a complete and detailed software specification for a Todo web app describing all features, user interactions, UI behavior, data handling approach, edge cases, assumptions, constraints, and success criteria, including how users add tasks, view task lists, mark tasks as complete, delete tasks, handle empty states, and ensure the app remains simple, fast, and suitable for deployment and portfolio presentation\" --json --number 1 --short-name \"todo-app\")",
+      "Bash(.specify/scripts/powershell/create-new-feature.ps1 -Json \"Write a complete and detailed software specification for a Todo web app describing all features, user interactions, UI behavior, data handling approach, edge cases, assumptions, constraints, and success criteria, including how users add tasks, view task lists, mark tasks as complete, delete tasks, handle empty states, and ensure the app remains simple, fast, and suitable for deployment and portfolio presentation\" --number 1 --short-name \"todo-app\")",
+      "Bash(git checkout -b 001-todo-app)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly)",
+      "Bash(.specify/scripts/powershell/setup-plan.ps1 -Json)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(python -m pytest tests/unit/ -v)",
+      "Bash(python -m unittest tests.unit.test_task -v)",
+      "Bash(python -m unittest discover -s tests/unit -p \"test_*.py\" -v)",
+      "Bash(python todo_app/main.py)",
+      "Bash(python -m todo_app.main)",
+      "Bash(python -m unittest tests.unit.test_validators -v)",
+      "Bash(python -m unittest tests.unit.test_validators.TestValidators -v)",
+      "Bash(python -m unittest tests.integration.test_cli_flow -v)",
+      "Bash(python -m unittest discover -s tests/ -v)",
+      "Bash(timeout 5s python -m todo_app.main)",
+      "Bash(python -c \"from todo_app.services.task_service import TaskService; print\\(''Imports work correctly''\\)\")",
+      "Bash(python -c \"\nfrom todo_app.services.task_service import TaskService\nfrom todo_app.cli.menu import Menu\n\n# Test basic functionality\ntask_service = TaskService\\(\\)\nprint\\(''TaskService initialized successfully''\\)\n\n# Add a test task\ntask = task_service.add_task\\(''Test task'', ''medium''\\)\nprint\\(f''Task added with ID: {task.id}''\\)\n\n# Get all tasks\ntasks = task_service.get_all_tasks\\(\\)\nprint\\(f''Number of tasks: {len\\(tasks\\)}''\\)\n\n# Test marking as complete\ntask_service.mark_task_complete\\(task.id\\)\nprint\\(f''Task {task.id} marked as complete''\\)\n\")",
+      "Bash(python -m unittest discover tests/ -v)"
+    ]
+  }
+}
